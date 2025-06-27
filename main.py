@@ -7,7 +7,10 @@ from routers.symbols import symbol_router
 from middleware import SnapshotMiddleware
 
 from auth import lifespan
+from dotenv import load_dotenv
+import os
 
+load_dotenv()  # loads from .env into environment variables
 
 
 app = FastAPI(lifespan=lifespan)
