@@ -30,7 +30,7 @@ async def authenticate(credentials: HTTPAuthorizationCredentials = Depends(secur
 
 
 
-def get_secret(secret_name = "prod/alphacapital", region_name="eu-west-2"):
+def get_secret(secret_name = "prod/acg-futures", region_name="eu-west-2"):
     session = boto3.session.Session()
     client = session.client(
         service_name="secretsmanager",
