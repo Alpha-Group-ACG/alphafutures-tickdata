@@ -31,11 +31,7 @@ async def authenticate(credentials: HTTPAuthorizationCredentials = Depends(secur
 
 
 def get_secret(secret_name = "prod/acg-futures", region_name="eu-west-2"):
-    session = boto3.session.Session(
-        aws_access_key_id="AKIAVOOCN5QTDNXLSDJ5",
-        aws_secret_access_key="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",
-        region_name=region_name
-    )
+    session = boto3.session.Session()
     client = session.client(
         service_name="secretsmanager",
         region_name=region_name
