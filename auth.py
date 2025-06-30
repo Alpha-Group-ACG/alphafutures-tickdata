@@ -30,8 +30,12 @@ async def authenticate(credentials: HTTPAuthorizationCredentials = Depends(secur
 
 
 
-def get_secret(secret_name = "prod/alphacapital", region_name="eu-west-2"):
-    session = boto3.session.Session()
+def get_secret(secret_name = "prod/acg-futures", region_name="eu-west-2"):
+    session = boto3.session.Session(
+        aws_access_key_id="AKIAVOOCN5QTDNXLSDJ5",
+        aws_secret_access_key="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",
+        region_name=region_name
+    )
     client = session.client(
         service_name="secretsmanager",
         region_name=region_name
@@ -42,7 +46,7 @@ def get_secret(secret_name = "prod/alphacapital", region_name="eu-west-2"):
         response = client.get_secret_value(SecretId=secret_name)
         secret = json.loads(response['SecretString'])
         # print(secret,"\n\n\n")
-        return secret["alphacapital"]['base']
+        return secret["acg-futures"]
     except ClientError as e:
         raise HTTPException(
             status_code=500,
@@ -56,7 +60,7 @@ async def lifespan(app: FastAPI):
     # Code here runs BEFORE the app starts
     secrets = get_secret()
     # Initialize Firebase
-    cred = credentials.Certificate(secrets['GOOGLE_APPLICATION_CREDENTIALS'])
+    cred = credentials.Certificate(secrets['prod']['GOOGLE_APPLICATION_CREDENTIALS'])
     firebase_admin.initialize_app(cred)
     
     yield  # App runs here
