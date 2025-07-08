@@ -8,7 +8,6 @@ class Category(str, Enum):
     THREE_HOUR = "three_hour"
     SIX_HOUR = "six_hour"
     TWEELVE_HOUR = "tweelve_hour"
-    ONE_MINUTE = "one_minute"
     FIVE_MINUTE = "five_minute"
     FIFTEEN_MINUTE = "fifteen_minute"
     THIRTY_MINUTE = "thirty_minute"

@@ -4,7 +4,6 @@ from db.get_data import get_symbol_data
 from models import Category
 
 data_reshample_dict = {
-    Category.ONE_MINUTE:"1T",
     Category.FIVE_MINUTE:"5T",
     Category.FIFTEEN_MINUTE:"15T",
     Category.THIRTY_MINUTE:"30T",
@@ -27,9 +26,8 @@ data_reshample_dict = {
 
 def get_candle_data(timeline,symbol, start_date, end_date):
 
-    df = get_symbol_data(symbol, start_date, end_date, columns=["time", "open", "high", "low", "close", "volume"])
+    df = get_symbol_data(symbol, start_date, end_date, columns=["time", "open", "high", "low", "close", "volume", "symbol"])
     result = []
-    print(df)
     if not df.empty:
         df['time'] = pd.to_datetime(df['time'])
         df.set_index('time', inplace=True)
