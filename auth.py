@@ -11,6 +11,11 @@ from botocore.exceptions import ClientError
 import firebase_admin
 from firebase_admin import auth, credentials
 
+from dotenv import load_dotenv
+
+import os
+
+load_dotenv()
 
 
 
@@ -31,10 +36,13 @@ async def authenticate(credentials: HTTPAuthorizationCredentials = Depends(secur
 
 
 def get_secret(secret_name = "prod/acg-futures", region_name="eu-west-2"):
-    session = boto3.session.Session()
+    session = boto3.session.Session(
+        aws_access_key_id=os.environ.get("AWS_ACCESS_KEY_ID"),
+        aws_secret_access_key=os.environ.get("AWS_SECRET_ACCESS_KEY"),
+    )
     client = session.client(
         service_name="secretsmanager",
-        region_name=region_name
+        region_name=os.environ.get("AWS_DEFAULT_REGION")
     )
 
     try:
