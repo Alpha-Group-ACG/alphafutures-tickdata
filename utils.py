@@ -1,7 +1,7 @@
 import requests
 import pandas as pd
 from db.get_data import get_symbol_data
-from models import Category
+from models import Category, TradeDirection
 
 data_reshample_dict = {
     Category.FIVE_MINUTE:"5T",
@@ -65,7 +65,7 @@ def get_candle_data(
     close_time,
     open_price,
     close_price,
-    direction,
+    direction:TradeDirection,
     pip_size=0.0001
 ):
     df = get_symbol_data(
@@ -102,32 +102,48 @@ def get_candle_data(
                             (grouped['time'] <= close_time)]
 
         mae = mfe = mae_pips = mfe_pips = None
+        mae_time = mfe_time = None
+
         if not trade_period.empty:
-            highs = trade_period['high']
-            lows = trade_period['low']
+            highs = trade_period[['time', 'high']]
+            lows = trade_period[['time', 'low']]
 
-            # Detect trade direction from open/close price
-            # direction = "long" if close_price >= open_price else "short"
+            if direction == TradeDirection.long:  # long
+                # Favorable = highest high
+                mfe_row = highs.loc[highs['high'].idxmax()]
+                mfe = mfe_row['high'] - open_price
+                mfe_time = mfe_row['time']
 
-            if direction == "long":
-                mfe = highs.max() - open_price
-                mae = lows.min() - open_price
+                # Adverse = lowest low
+                mae_row = lows.loc[lows['low'].idxmin()]
+                mae = mae_row['low'] - open_price
+                mae_time = mae_row['time']
+
             else:  # short
-                mfe = open_price - lows.min()
-                mae = open_price - highs.max()
+                # Favorable = lowest low
+                mfe_row = lows.loc[lows['low'].idxmin()]
+                mfe = open_price - mfe_row['low']
+                mfe_time = mfe_row['time']
+
+                # Adverse = highest high
+                mae_row = highs.loc[highs['high'].idxmax()]
+                mae = open_price - mae_row['high']
+                mae_time = mae_row['time']
 
             # Convert to pips
             mfe_pips = mfe / pip_size
             mae_pips = mae / pip_size
 
-        result = grouped.to_dict('records')
-        return {
-            "candles": result,
-            "mae": mae,
-            "mfe": mfe,
-            "mae_pips": mae_pips,
-            "mfe_pips": mfe_pips,
-            "direction": direction if 'direction' in locals() else None
-        }
+            result = grouped.to_dict('records')
+            return {
+                "candles": result,
+                "mae": mae,
+                "mfe": mfe,
+                "mae_time": mae_time,
+                "mfe_time": mfe_time,
+                "mae_pips": mae_pips,
+                "mfe_pips": mfe_pips,
+                "direction": direction
+            }
     else:
         return []
