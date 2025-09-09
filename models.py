@@ -1,4 +1,10 @@
+from datetime import datetime
 from enum import Enum
+from typing import Optional
+
+from fastapi import Query
+from pydantic import BaseModel
+from sqlalchemy import Float
 
 
 class Category(str, Enum):
@@ -15,3 +21,14 @@ class Category(str, Enum):
     THREE_MONTH = "three_month"
     SIX_MONTH = "six_month"
     ONE_YEAR = "one_year"
+
+
+class SymbolRequest(BaseModel):
+    start_date: Optional[str] = Query(None)
+    end_date: Optional[str] = Query(None)
+    open_time: Optional[str] = Query(None)
+    close_time: Optional[str] = Query(None)
+    open_price: Optional[float] = Query(None)
+    close_price: Optional[float] = Query(None)
+    timeline: Category = Query(...)
+    direction: Optional[str] = Query("long")
