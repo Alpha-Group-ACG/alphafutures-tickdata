@@ -23,6 +23,10 @@ class Category(str, Enum):
     ONE_YEAR = "one_year"
 
 
+class TradeDirection(str, Enum):
+    long = "long"
+    short = "short"
+
 class SymbolRequest(BaseModel):
     start_date: Optional[str] = Query(None)
     end_date: Optional[str] = Query(None)
@@ -31,4 +35,4 @@ class SymbolRequest(BaseModel):
     open_price: Optional[float] = Query(None)
     close_price: Optional[float] = Query(None)
     timeline: Category = Query(...)
-    direction: Optional[str] = Query("long")
+    direction: Optional[TradeDirection] = Query(TradeDirection.long)
