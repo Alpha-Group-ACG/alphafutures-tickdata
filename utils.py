@@ -133,7 +133,9 @@ def get_candle_data(
             # Convert to pips
             mfe_pips = mfe / pip_size
             mae_pips = mae / pip_size
-
+            grouped['time'] = grouped['time'].dt.tz_localize('UTC')
+            # Convert to New York time
+            grouped['time_est'] = grouped['time'].dt.tz_convert('America/New_York')
             result = grouped.to_dict('records')
             return {
                 "candles": result,
