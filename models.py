@@ -21,6 +21,7 @@ class Category(str, Enum):
     THREE_MONTH = "three_month"
     SIX_MONTH = "six_month"
     ONE_YEAR = "one_year"
+    ONE_MINUTE = "one_minute"
 
 
 class TradeDirection(str, Enum):

@@ -17,6 +17,7 @@ data_reshample_dict = {
     Category.THREE_MONTH:"3M",
     Category.SIX_MONTH:"6M",
     Category.ONE_YEAR:"1Y",
+    Category.ONE_MINUTE:"1T",
 }
 
 
