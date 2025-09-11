@@ -135,7 +135,7 @@ def get_candle_data(
             mae_pips = mae / pip_size
             grouped['time'] = pd.to_datetime(grouped['time'])
             # Convert to New York time
-            grouped['time_est'] = grouped['time'].dt.tz_convert('America/New_York')
+            grouped['time_est'] = grouped['time'].dt.tz_convert('America/Chicago')
             result = grouped.to_dict('records')
             return {
                 "candles": result,
