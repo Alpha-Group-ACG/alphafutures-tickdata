@@ -13,12 +13,25 @@ jobs:
         uses: actions/checkout@v4
 
 
-      - name: Execute commands on EC2
+      - name: Deploy on AlphaFutures
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.PROD_SERVER_IP }}
           username: ${{ secrets.PROD_SERVER_USER }}
           key: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+          port: 22
+          script: |
+            cd ${{ secrets.DEV_PATH }}
+            source .venv/bin/activate
+            git pull
+            sudo /bin/systemctl restart fastapi.service
+
+      - name: Deploy on AlphaPrime
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.PRIME_SERVER_IP }}
+          username: ${{ secrets.PRIME_SERVER_USER }}
+          key: ${{ secrets.PRIME_SSH_PRIVATE_KEY }}
           port: 22
           script: |
             cd ${{ secrets.DEV_PATH }}
