@@ -35,7 +35,7 @@ async def authenticate(credentials: HTTPAuthorizationCredentials = Depends(secur
 
 
 
-def get_secret(secret_name = "prod/acg-futures", region_name="eu-west-2"):
+def get_secret(secret_name = os.environ.get("SECRET_NAME"), region_name="eu-west-2"):
     session = boto3.session.Session(
         aws_access_key_id=os.environ.get("AWS_ACCESS_KEY_ID"),
         aws_secret_access_key=os.environ.get("AWS_SECRET_ACCESS_KEY"),
@@ -50,7 +50,8 @@ def get_secret(secret_name = "prod/acg-futures", region_name="eu-west-2"):
         response = client.get_secret_value(SecretId=secret_name)
         secret = json.loads(response['SecretString'])
         # print(secret,"\n\n\n")
-        return secret["acg-futures"]
+        object_name = os.environ.get("SECRET_OBJECT_NAME")
+        return secret[object_name]
     except ClientError as e:
         raise HTTPException(
             status_code=500,
